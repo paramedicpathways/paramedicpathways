@@ -114,7 +114,25 @@
   if (jForm) {
     var cards = $$('.job-item');
     var groups = $$('.jobgroup');
-    var ids = { q: 'f-q', country: 'f-country', mode: 'f-mode', stage: 'f-stage', years: 'f-years', edu: 'f-edu', sector: 'f-sector', kind: 'f-kind' };
+    var ids = { q: 'f-q', country: 'f-country', mode: 'f-mode', stage: 'f-stage', years: 'f-years', edu: 'f-edu', sector: 'f-sector', closes: 'f-closes', kind: 'f-kind' };
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    cards = cards.filter(function (r) {
+      var c = r.getAttribute('data-closes');
+      if (!c) return true;
+      var d = new Date(c + 'T23:59:59');
+      if (isNaN(d)) return true;
+      if (d < today) { r.hidden = true; r.setAttribute('data-expired', ''); return false; }
+      var days = Math.round((d - today) / 864e5);
+      r.setAttribute('data-days', days);
+      if (days > 30) return true;
+      var foot = r.querySelector('.jfoot');
+      var tag = document.createElement('span');
+      tag.className = 'closes soon';
+      tag.textContent = 'Closing soon: ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear();
+      if (foot) foot.insertBefore(tag, foot.firstChild); else r.appendChild(tag);
+      return true;
+    });
     var ctl = {};
     Object.keys(ids).forEach(function (k) { ctl[k] = document.getElementById(ids[k]); });
     var countEl = $('#jcount'), resetBtn = $('#jreset'), emptyEl = $('#jempty');
@@ -148,6 +166,7 @@
         if (ok && ctl.stage.value && d('stage') && !has(d('stage'), ctl.stage.value)) ok = false;
         if (ok && yrs !== null && d('years') !== '' && parseInt(d('years'), 10) > yrs) ok = false;
         if (ok && edu !== null && d('edu') !== '' && parseInt(d('edu'), 10) > edu) ok = false;
+        if (ok && ctl.closes && ctl.closes.value) { var dd = d('days'); if (dd === '' || (ctl.closes.value === 'soon' && parseInt(dd, 10) > 30)) ok = false; }
         if (ok && q.length) { var t = d('text'); ok = q.every(function (w) { return t.indexOf(w) > -1; }); }
         r.hidden = !ok;
         if (ok) { shown++; any = true; }
@@ -169,6 +188,47 @@
     fromHash();
     window.addEventListener('hashchange', function () { fromHash(); filter(); });
     filter();
+  }
+
+  /* Site search */
+  var sq = document.getElementById('sq');
+  if (sq) {
+    var out = document.getElementById('sresults'), st = document.getElementById('sstatus'), data = null;
+    var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var run = function () {
+      if (!data) return;
+      var terms = sq.value.toLowerCase().split(/\s+/).filter(function (w) { return w.length > 1; });
+      try { history.replaceState(null, '', terms.length ? '#q=' + encodeURIComponent(sq.value) : window.location.pathname); } catch (e) {}
+      out.innerHTML = '';
+      if (!terms.length) { st.textContent = ''; return; }
+      var hits = [];
+      data.forEach(function (e) {
+        var x = e.x.toLowerCase(), h = (e.h + ' ' + e.t).toLowerCase(), score = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var n = x.split(terms[i]).length - 1, hh = h.indexOf(terms[i]) > -1;
+          if (!n && !hh) return;
+          score += Math.min(n, 10) + (hh ? 15 : 0);
+        }
+        hits.push({ e: e, s: score });
+      });
+      hits.sort(function (a, b) { return b.s - a.s; });
+      st.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results. Try fewer or simpler words.';
+      hits.slice(0, 40).forEach(function (r) {
+        var e = r.e, x = e.x, lx = x.toLowerCase(), at = lx.indexOf(terms[0]);
+        var a = Math.max(0, at - 90), snip = (a > 0 ? '…' : '') + x.slice(a, a + 240) + (a + 240 < x.length ? '…' : '');
+        var html = esc(snip);
+        terms.forEach(function (t) { html = html.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); });
+        var li = document.createElement('li');
+        li.innerHTML = '<span class="where">' + esc(e.t) + '</span><a href="../' + e.u + '">' + esc(e.h) + '</a><p>' + html + '</p>';
+        out.appendChild(li);
+      });
+    };
+    var m = (window.location.hash || '').match(/q=([^&]+)/);
+    if (m) sq.value = decodeURIComponent(m[1]);
+    fetch('../assets/search-index.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run(); })
+      .catch(function () { st.textContent = 'Search could not load. Please try again.'; });
+    sq.addEventListener('input', run);
+    sq.focus();
   }
 
   /* Forms: real submission on the live site, a plain notice in previews */

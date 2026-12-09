@@ -172,13 +172,14 @@
   }
 
   /* Forms: real submission on the live site, a plain notice in previews */
-  var LIVE = /(^|\.)(paramedicpathways\.net|netlify\.app|pages\.dev|localhost)$/;
+  // Forms stay off until a form service (e.g. Formspree) is connected; then set FORMS_ON = true and give each form an action URL.
+  var FORMS_ON = false;
   $$('form[data-netlify]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
-      if (LIVE.test(window.location.hostname)) return;
+      if (FORMS_ON) return;
       e.preventDefault();
       var note = $('.formnote', form);
-      if (note) note.textContent = 'Preview only. This form starts working once the site is hosted with form handling switched on.';
+      if (note) note.textContent = 'Thanks for wanting to help. This form is not switched on yet, so nothing was sent. It opens soon.';
     });
   });
 

@@ -125,12 +125,6 @@
       if (d < today) { r.hidden = true; r.setAttribute('data-expired', ''); return false; }
       var days = Math.round((d - today) / 864e5);
       r.setAttribute('data-days', days);
-      if (days > 30) return true;
-      var foot = r.querySelector('.jfoot');
-      var tag = document.createElement('span');
-      tag.className = 'closes soon';
-      tag.textContent = 'Closing soon: ' + d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear();
-      if (foot) foot.insertBefore(tag, foot.firstChild); else r.appendChild(tag);
       return true;
     });
     var ctl = {};

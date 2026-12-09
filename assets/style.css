@@ -392,3 +392,4 @@ details.faq[open] summary { color: var(--blue); }
 
 .prose > h2 { font-size: 1.6rem; margin-top: 1.6rem; }
 .legal > h2 { margin-top: 2rem; font-size: 2rem; }
+.tip { background: var(--band); border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: var(--radius); font-size: .95rem; }

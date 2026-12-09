@@ -1,0 +1,223 @@
+(function () {
+  'use strict';
+
+  function store(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); } catch (e) {}
+    return null;
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* Route line: light the journey from where you are to where you are going */
+  var stns = $$('.route .stn');
+  var routeEl = $('.route');
+  function setRoute(from, to) {
+    if (!routeEl) return;
+    var codes = stns.map(function (a) { return a.getAttribute('data-c'); });
+    var i = codes.indexOf(from), k = codes.indexOf(to);
+    stns.forEach(function (a) { a.classList.remove('in', 'leg', 'end'); a.style.removeProperty('--d'); });
+    routeEl.classList.remove('has-route');
+    if (i < 0 || k < 0 || i === k) return;
+    routeEl.classList.add('has-route');
+    [i, k].forEach(function (n) { stns[n].classList.add('end'); });
+  }
+  window.ppRoute = setRoute;
+  var bodyDest = document.body.getAttribute('data-country') || '';
+  setRoute(store('pp_from') || '', bodyDest);
+
+  /* Home picker: send people to the country page with their situation remembered */
+  var picker = $('#picker');
+  if (picker) {
+    var pf = $('#pick-from'), pt = $('#pick-to');
+    var syncPick = function () { setRoute(pf.value, pt.value); };
+    pf.addEventListener('change', syncPick);
+    pt.addEventListener('change', syncPick);
+    syncPick();
+    picker.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var from = $('#pick-from').value;
+      var to = $('#pick-to');
+      var stage = $('#pick-stage').value;
+      var slug = to.options[to.selectedIndex].getAttribute('data-slug');
+      if (!slug) { $('#pick-note').textContent = 'Choose where you want to work.'; return; }
+      store('pp_from', from);
+      store('pp_stage', stage);
+      var base = picker.getAttribute('data-base') || '';
+      window.location.href = base + 'countries/' + slug + '/#from=' + encodeURIComponent(from) + '&stage=' + encodeURIComponent(stage);
+    });
+  }
+
+  /* Country page: tailor the "for your situation" panel */
+  var selFrom = $('#sel-from');
+  var selStage = $('#sel-stage');
+  if (selFrom && selStage) {
+    var dest = document.body.getAttribute('data-country');
+    var items = $$('.situation');
+    var showAll = $('#show-all');
+    var allShown = false;
+
+    // drop the destination from the "coming from" list
+    $$('option', selFrom).forEach(function (o) { if (o.value === dest) o.parentNode.removeChild(o); });
+
+    function readHash() {
+      var out = {};
+      var h = (window.location.hash || '').replace(/^#/, '');
+      if (h.indexOf('=') === -1) return out;
+      h.split('&').forEach(function (p) {
+        var kv = p.split('=');
+        if (kv.length === 2) out[kv[0]] = decodeURIComponent(kv[1]);
+      });
+      return out;
+    }
+    function valid(sel, v) { return $$('option', sel).some(function (o) { return o.value === v; }); }
+
+    var h = readHash();
+    var f = h.from || store('pp_from') || '';
+    var s = h.stage || store('pp_stage') || 'any';
+    selFrom.value = valid(selFrom, f) ? f : '';
+    selStage.value = valid(selStage, s) ? s : 'any';
+
+    function apply() {
+      var F = selFrom.value, S = selStage.value;
+      var specific = [], generic = [], fallback = [];
+      items.forEach(function (el) {
+        var froms = (el.getAttribute('data-from') || '').split(' ');
+        var stage = el.getAttribute('data-stage');
+        var stageOk = (S === 'any') || stage === 'any' || stage === S;
+        if (froms.indexOf('*') !== -1) {
+          if (stage === 'any') fallback.push(el);
+          else if (S !== 'any' && stage === S) generic.push(el);
+        } else if (F && froms.indexOf(F) !== -1 && stageOk) {
+          specific.push(el);
+        }
+      });
+      var show = specific.concat(generic);
+      if (!specific.length) show = show.concat(fallback);
+      items.forEach(function (el) { el.hidden = !allShown && show.indexOf(el) === -1; });
+      if (showAll) {
+        showAll.hidden = false;
+        showAll.textContent = allShown ? 'Show only my situation' : 'Show all situations';
+      }
+      store('pp_from', F);
+      store('pp_stage', S);
+      setRoute(F, dest);
+      try { history.replaceState(null, '', '#from=' + encodeURIComponent(F) + '&stage=' + encodeURIComponent(S)); } catch (e) {}
+    }
+    selFrom.addEventListener('change', function () { allShown = false; apply(); });
+    selStage.addEventListener('change', function () { allShown = false; apply(); });
+    if (showAll) showAll.addEventListener('click', function () { allShown = !allShown; apply(); });
+    apply();
+  }
+
+  /* Jobs page: search and filters */
+  var jForm = $('#jfilters');
+  if (jForm) {
+    var cards = $$('.job-item');
+    var groups = $$('.jobgroup');
+    var ids = { q: 'f-q', country: 'f-country', mode: 'f-mode', stage: 'f-stage', years: 'f-years', edu: 'f-edu', sector: 'f-sector', kind: 'f-kind' };
+    var ctl = {};
+    Object.keys(ids).forEach(function (k) { ctl[k] = document.getElementById(ids[k]); });
+    var countEl = $('#jcount'), resetBtn = $('#jreset'), emptyEl = $('#jempty');
+    function fromHash() {
+      var h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      h.split('&').forEach(function (kv) {
+        var p = kv.split('=');
+        if (ctl[p[0]] && p[1] !== undefined) ctl[p[0]].value = decodeURIComponent(p[1]);
+      });
+    }
+    function toHash() {
+      var parts = [];
+      Object.keys(ctl).forEach(function (k) { if (ctl[k].value) parts.push(k + '=' + encodeURIComponent(ctl[k].value)); });
+      try { history.replaceState(null, '', parts.length ? '#' + parts.join('&') : window.location.pathname + window.location.search); } catch (e) {}
+    }
+    function has(list, v) { return !list || list.split(' ').indexOf(v) > -1; }
+    function filter() {
+      var q = ctl.q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var yrs = ctl.years.value === '' ? null : parseInt(ctl.years.value, 10);
+      var edu = ctl.edu.value === '' ? null : parseInt(ctl.edu.value, 10);
+      var shown = 0, any = false;
+      cards.forEach(function (r) {
+        var d = function (n) { return r.getAttribute('data-' + n) || ''; };
+        var ok = true;
+        if (ctl.country.value && d('country') !== ctl.country.value) ok = false;
+        if (ctl.kind.value && d('kind') !== ctl.kind.value) ok = false;
+        if (ctl.sector.value && d('sector') !== ctl.sector.value) ok = false;
+        if (ok && d('kind') === 'resource' && (ctl.stage.value || yrs !== null || edu !== null)) ok = false;
+        if (ok && ctl.mode.value) { var m = d('mode'); if (!(m === ctl.mode.value || m === 'both')) ok = false; }
+        if (ok && ctl.stage.value && d('stage') && !has(d('stage'), ctl.stage.value)) ok = false;
+        if (ok && yrs !== null && d('years') !== '' && parseInt(d('years'), 10) > yrs) ok = false;
+        if (ok && edu !== null && d('edu') !== '' && parseInt(d('edu'), 10) > edu) ok = false;
+        if (ok && q.length) { var t = d('text'); ok = q.every(function (w) { return t.indexOf(w) > -1; }); }
+        r.hidden = !ok;
+        if (ok) { shown++; any = true; }
+      });
+      groups.forEach(function (g) { g.hidden = !$$('.job-item', g).some(function (r) { return !r.hidden; }); });
+      var active = Object.keys(ctl).some(function (k) { return ctl[k].value; });
+      countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' listings.';
+      resetBtn.hidden = !active;
+      emptyEl.hidden = any;
+      toHash();
+    }
+    Object.keys(ctl).forEach(function (k) {
+      ctl[k].addEventListener(k === 'q' ? 'input' : 'change', filter);
+    });
+    resetBtn.addEventListener('click', function () {
+      Object.keys(ctl).forEach(function (k) { ctl[k].value = ''; });
+      filter();
+    });
+    fromHash();
+    window.addEventListener('hashchange', function () { fromHash(); filter(); });
+    filter();
+  }
+
+  /* Forms: real submission on the live site, a plain notice in previews */
+  var LIVE = /(^|\.)(paramedicpathways\.net|netlify\.app|pages\.dev|localhost)$/;
+  $$('form[data-netlify]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (LIVE.test(window.location.hostname)) return;
+      e.preventDefault();
+      var note = $('.formnote', form);
+      if (note) note.textContent = 'Preview only. This form starts working once the site is hosted with form handling switched on.';
+    });
+  });
+
+  // compare page: choose countries
+  (function () {
+    var box = document.getElementById('cmp-chips');
+    if (!box) return;
+    var boxes = $$('input', box);
+    function apply() {
+      var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+      $$('.cmp-cell').forEach(function (c) { c.hidden = on.indexOf(c.getAttribute('data-c')) < 0; });
+      try { localStorage.setItem('pp-compare', on.join(',')); } catch (e) {}
+    }
+    try {
+      var saved = (localStorage.getItem('pp-compare') || '').split(',').filter(Boolean);
+      var m = /countries=([A-Z,]+)/.exec(location.hash);
+      if (m) saved = m[1].split(',');
+      if (saved.length) boxes.forEach(function (b) { b.checked = saved.indexOf(b.value) >= 0; });
+    } catch (e) {}
+    boxes.forEach(function (b) { b.addEventListener('change', apply); });
+    apply();
+  })();
+
+  /* Jobs: mark adverts whose closing date has passed, flag ones closing within a week */
+  (function () {
+    var cards = $$('.jcard[data-closes]');
+    if (!cards.length) return;
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var soon = new Date(d.getTime() + 7 * 86400000);
+    var soonStr = soon.getFullYear() + '-' + pad(soon.getMonth() + 1) + '-' + pad(soon.getDate());
+    cards.forEach(function (c) {
+      var cl = c.getAttribute('data-closes');
+      if (!cl) return;
+      var tag = null;
+      if (cl < today) { c.classList.add('is-closed'); tag = 'Closed'; var b = $('.jfoot .btn', c); if (b) b.textContent = 'Check the employer page'; }
+      else if (cl <= soonStr) { tag = 'Closing soon'; c.classList.add('is-soon'); }
+      if (tag) { var top = $('.jtop', c); if (top) { var s = document.createElement('span'); s.className = 'closetag'; s.textContent = tag; top.insertBefore(s, top.lastChild); } }
+    });
+  })();
+})();

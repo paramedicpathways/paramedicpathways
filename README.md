@@ -13,3 +13,9 @@ Static site, served by GitHub Pages. Information is dated and sourced, and reche
 - UK English throughout.
 - After any page edit, run `python3 tools/build_search_index.py` so site search stays current, and add new pages to `sitemap.xml`.
 - Contact forms are deliberately removed for now. Visitor statistics: GoatCounter (no cookies), dashboard at paramedicpathways.goatcounter.com.
+
+## Route pages and search markup
+- Route guides in `routes/` are generated from the country pages and the compare page. After changing either, run `python3 tools/build_routes.py`, then `python3 tools/build_search_index.py`.
+- Structured data (JSON-LD): WebSite on the home page, BreadcrumbList on subpages, FAQPage on `faq/`. Keep the FAQ markup in step if questions change.
+- IndexNow key file sits at the site root (`<key>.txt`). After publishing changes, ping `https://api.indexnow.org/indexnow` with the changed URLs.
+- Job adverts are deliberately not marked up as JobPosting: Google only accepts it on a page for a single job, not a list linking out to employers.

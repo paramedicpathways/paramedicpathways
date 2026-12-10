@@ -393,3 +393,10 @@ details.faq[open] summary { color: var(--blue); }
 .prose > h2 { font-size: 1.6rem; margin-top: 1.6rem; }
 .legal > h2 { margin-top: 2rem; font-size: 2rem; }
 .tip { background: var(--band); border-left: 4px solid var(--blue); padding: 10px 14px; border-radius: var(--radius); font-size: .95rem; }
+
+.routelist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.routelist li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.routelist a { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.routelinks { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px; }
+.routelinks a { border: 1px solid var(--line); background: var(--surface); padding: 7px 12px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
+.routelinks a:hover { border-color: var(--blue); }

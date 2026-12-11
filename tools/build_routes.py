@@ -13,6 +13,7 @@ SITE = 'https://paramedicpathways.net/'
 
 NAME = {'UK': 'the UK', 'IE': 'Ireland', 'AU': 'Australia', 'NZ': 'New Zealand', 'CA': 'Canada', 'US': 'the US'}
 TITLE_NAME = {'UK': 'the UK', 'IE': 'Ireland', 'AU': 'Australia', 'NZ': 'New Zealand', 'CA': 'Canada', 'US': 'the United States'}
+GN = {'UK': 'United Kingdom', 'IE': 'Ireland', 'AU': 'Australia', 'NZ': 'New Zealand', 'CA': 'Canada', 'US': 'United States'}
 SLUG = {'UK': 'united-kingdom', 'IE': 'ireland', 'AU': 'australia', 'NZ': 'new-zealand', 'CA': 'canada', 'US': 'united-states'}
 
 # (slug, origins, destination, origin label for headings)
@@ -76,7 +77,7 @@ def page(slug, origins, dest, olabel):
     P = '../../'
     body = []
     body.append(f'<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="{P}index.html">Home</a><span aria-hidden="true">/</span><a href="{P}routes/index.html">Routes</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(olabel[0].upper()+olabel[1:])} to {dn}</span></nav>'
-                f'<div class="sec-head"><h1>{h1}</h1><p>A summary for paramedics registered in {olabel} who want to work in {dn}: what the regulator needs, how you get the right to work, what it costs and how long it takes. Everything here comes from the <a href="{P}countries/{SLUG[dest]}/index.html">{dn} guide</a>, where each point links to its official source.</p></div></div></section>')
+                f'<div class="sec-head"><h1>{h1}</h1><p>A summary for paramedics registered in {olabel} who want to work in {dn}: what the regulator needs, how you get the right to work, what it costs and how long it takes. Everything here comes from our <a href="{P}countries/{SLUG[dest]}/index.html">{GN[dest]} guide</a>, where each point links to its official source.</p></div></div></section>')
     if blocks:
         body.append('<section class="sec" id="route"><div class="wrap"><div class="sec-head"><span class="label">Your route</span><h2>What changes for you</h2>'
                     + (f'<span class="stamp">{dstamp.group(1)}</span>' if dstamp else '') + '</div><div class="situations">'
@@ -101,7 +102,7 @@ def page(slug, origins, dest, olabel):
         body.append(f'<section class="sec" id="visa"><div class="wrap"><div class="sec-head"><span class="label">Visa</span><h2>Visa cost and time</h2></div><div class="prose"><p>{visa}</p></div></div></section>')
     others = [r for r in ROUTES if r[0] != slug and (r[2] == dest or set(r[1]) & set(origins))]
     body.append('<section class="sec" id="more"><div class="wrap"><div class="sec-head"><span class="label">Keep reading</span><h2>Next steps</h2></div><ul class="plain">'
-                f'<li><a href="{P}countries/{SLUG[dest]}/index.html">The full {dn} guide</a>, with regions, pay, training and every official source</li>'
+                f'<li><a href="{P}countries/{SLUG[dest]}/index.html">The full {GN[dest]} guide</a>, with regions, pay, training and every official source</li>'
                 f'<li><a href="{P}jobs/index.html#country={dest}">Current paramedic jobs in {dn}</a></li>'
                 f'<li><a href="{P}compare/index.html">Compare all six countries side by side</a></li>'
                 f'<li><a href="{P}faq/index.html">Common questions</a> about working holidays, driving licences, police checks and more</li>'

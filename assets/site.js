@@ -43,6 +43,12 @@
       store('pp_from', from);
       store('pp_stage', stage);
       var base = picker.getAttribute('data-base') || '';
+      var GUIDES = {'UK>AU':'uk-to-australia','UK>NZ':'uk-to-new-zealand','UK>CA':'uk-to-canada','UK>IE':'uk-to-ireland','UK>US':'uk-to-united-states',
+        'AU>UK':'australia-and-new-zealand-to-uk','NZ>UK':'australia-and-new-zealand-to-uk','IE>UK':'ireland-to-uk',
+        'NZ>AU':'new-zealand-to-australia','AU>NZ':'australia-to-new-zealand',
+        'AU>CA':'australia-and-new-zealand-to-canada','NZ>CA':'australia-and-new-zealand-to-canada','US>CA':'us-to-canada'};
+      var guide = GUIDES[from + '>' + to.value];
+      if (guide && stage !== 'grad') { window.location.href = base + 'routes/' + guide + '/'; return; }
       window.location.href = base + 'countries/' + slug + '/#from=' + encodeURIComponent(from) + '&stage=' + encodeURIComponent(stage);
     });
   }

@@ -400,3 +400,7 @@ details.faq[open] summary { color: var(--blue); }
 .routelinks { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 10px; }
 .routelinks a { border: 1px solid var(--line); background: var(--surface); padding: 7px 12px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
 .routelinks a:hover { border-color: var(--blue); }
+
+.subnav .subnav-country { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; color: var(--hv); padding-right: 22px; margin-right: 0; border-right: 1px solid var(--line); border-bottom: 0; }
+.subnav .subnav-country:hover { color: var(--hv); border-bottom: 0; }
+.subnav a.is-current { color: var(--blue); border-bottom-color: var(--hv); }

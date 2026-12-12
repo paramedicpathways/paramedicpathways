@@ -282,3 +282,22 @@
     });
   })();
 })();
+
+/* subnav-spy: mark the section in view */
+(function () {
+  var nav = document.querySelector('.subnav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.subnav-country)'));
+  var map = {};
+  links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) map[el.id] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && map[e.target.id]) {
+        links.forEach(function (a) { a.classList.remove('is-current'); });
+        map[e.target.id].classList.add('is-current');
+        try { map[e.target.id].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) {}
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();

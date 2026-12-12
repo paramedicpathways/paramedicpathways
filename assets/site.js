@@ -287,7 +287,7 @@
 (function () {
   var nav = document.querySelector('.subnav');
   if (!nav || !('IntersectionObserver' in window)) return;
-  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.subnav-country)'));
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
   var map = {};
   links.forEach(function (a) { var el = document.getElementById(a.getAttribute('href').slice(1)); if (el) map[el.id] = a; });
   var io = new IntersectionObserver(function (entries) {
@@ -295,9 +295,15 @@
       if (e.isIntersecting && map[e.target.id]) {
         links.forEach(function (a) { a.classList.remove('is-current'); });
         map[e.target.id].classList.add('is-current');
-        try { map[e.target.id].scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (x) {}
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+})();
+
+/* subnav-stuck: tint the bar in the country colour once the intro has scrolled away */
+(function () {
+  var nav = document.querySelector('.subnav'), hero = document.querySelector('.country-hero');
+  if (!nav || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { nav.classList.toggle('is-stuck', !e[0].isIntersecting); }).observe(hero);
 })();

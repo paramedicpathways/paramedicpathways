@@ -401,6 +401,17 @@ details.faq[open] summary { color: var(--blue); }
 .routelinks a { border: 1px solid var(--line); background: var(--surface); padding: 7px 12px; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
 .routelinks a:hover { border-color: var(--blue); }
 
-.subnav .subnav-country { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; color: var(--hv); padding-right: 22px; margin-right: 0; border-right: 1px solid var(--line); border-bottom: 0; }
-.subnav .subnav-country:hover { color: var(--hv); border-bottom: 0; }
 .subnav a.is-current { color: var(--blue); border-bottom-color: var(--hv); }
+
+@media (min-width: 760px) { .subnav .wrap { flex-wrap: wrap; overflow-x: visible; white-space: normal; gap: 6px 20px; } .subnav .wrap a { white-space: nowrap; } }
+
+
+body[data-country="UK"] .subnav { --pc: var(--c-uk); --ps: var(--cs-uk); }
+body[data-country="NZ"] .subnav { --pc: var(--c-nz); --ps: var(--cs-nz); }
+body[data-country="AU"] .subnav { --pc: var(--c-au); --ps: var(--cs-au); }
+body[data-country="IE"] .subnav { --pc: var(--c-ie); --ps: var(--cs-ie); }
+body[data-country="CA"] .subnav { --pc: var(--c-ca); --ps: var(--cs-ca); }
+body[data-country="US"] .subnav { --pc: var(--c-us); --ps: var(--cs-us); }
+.subnav { transition: background-color .25s ease, box-shadow .25s ease; }
+.subnav.is-stuck { background: var(--ps, var(--bg)); box-shadow: inset 0 -3px 0 var(--pc, var(--line)); }
+.subnav.is-stuck a.is-current { color: var(--pc, var(--blue)); border-bottom-color: var(--pc, var(--hv)); }

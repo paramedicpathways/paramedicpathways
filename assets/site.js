@@ -85,11 +85,12 @@
 
     function apply() {
       var F = selFrom.value, S = selStage.value;
-      var specific = [], generic = [], fallback = [];
+      var specific = [], generic = [], fallback = [], always = [];
       items.forEach(function (el) {
         var froms = (el.getAttribute('data-from') || '').split(' ');
         var stage = el.getAttribute('data-stage');
         var stageOk = (S === 'any') || stage === 'any' || stage === S;
+        if (froms.indexOf('ALL') !== -1) { always.push(el); return; }
         if (froms.indexOf('*') !== -1) {
           if (stage === 'any') fallback.push(el);
           else if (S !== 'any' && stage === S) generic.push(el);
@@ -99,6 +100,12 @@
       });
       var show = specific.concat(generic);
       if (!specific.length) show = show.concat(fallback);
+      show = show.concat(always);
+      $$('.situation-common tr[data-from]').forEach(function (tr) {
+        var codes = tr.getAttribute('data-from').split(' ');
+        var key = (F && F !== 'OTHER') ? F : (F === 'OTHER' ? 'OTHER' : '');
+        tr.hidden = !allShown && key !== '' && codes.indexOf(key) === -1;
+      });
       items.forEach(function (el) { el.hidden = !allShown && show.indexOf(el) === -1; });
       if (showAll) {
         showAll.hidden = false;

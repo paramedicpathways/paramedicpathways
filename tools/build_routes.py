@@ -60,7 +60,7 @@ def page(slug, origins, dest, olabel):
     blocks = []
     for frm, stage, body in re.findall(r'<article class="situation" data-from="([^"]*)" data-stage="([^"]*)">(.*?)</article>', section(dpage, 'situation'), re.S):
         f = frm.split()
-        if any(o in f for o in origins) or (frm == '*' and stage == 'grad'):
+        if any(o in f for o in origins) or (frm == '*' and stage == 'grad') or frm == 'ALL':
             blocks.append(body.strip().replace('<h3>', '<h3>', 1))
     facts = re.findall(r'<div class="fact"><span class="label">(.*?)</span><span>(.*?)</span></div>', section(dpage, 'essentials'), re.S)
     keep = [f for f in facts if re.match(r'(Regulator|Registration|Overseas applicants|Processing)', f[0])][:4]

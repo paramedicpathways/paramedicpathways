@@ -415,3 +415,7 @@ body[data-country="US"] .subnav { --pc: var(--c-us); --ps: var(--cs-us); }
 .subnav { transition: background-color .25s ease, box-shadow .25s ease; }
 .subnav.is-stuck { background: var(--ps, var(--bg)); box-shadow: inset 0 -3px 0 var(--pc, var(--line)); }
 .subnav.is-stuck a.is-current { color: var(--pc, var(--blue)); border-bottom-color: var(--pc, var(--hv)); }
+.situation.situation-common { display: block; background: var(--surface, #fff); border-left-color: var(--blue); margin-top: 12px; }
+.situation-common > p { margin: .4rem 0; }
+.situation-common .subhead { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
+.situation-common .paytable-wrap { margin: 1rem 0; }

@@ -419,3 +419,4 @@ body[data-country="US"] .subnav { --pc: var(--c-us); --ps: var(--cs-us); }
 .situation-common > p { margin: .4rem 0; }
 .situation-common .subhead { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
 .situation-common .paytable-wrap { margin: 1rem 0; }
+.sec .wrap > .links { display: grid; gap: 4px; margin-top: 12px; font-weight: 600; }

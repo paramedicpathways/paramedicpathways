@@ -94,5 +94,55 @@ def build():
         open(p, 'w').write(s)
         print(slug, len(d))
 
+
+# ---------------- Additions: UK, Ireland and other origins (December 2026) ----------------
+V['new-zealand'].update({
+ 'UK:grad': ('yes','Likely, once you are HCPC-registered','The Council judges overseas paramedics case by case against its competence standards. A UK paramedic degree with HCPC registration is the profile New Zealand employers ask for; you need recent practice evidence, so a new graduate may be asked for more.'),
+ 'UK:para': ('yes','Likely, case by case','A UK paramedic degree, HCPC registration and frontline experience usually map well onto the Council’s competence standards. If gaps show, the Council may set a short competence assessment rather than a new degree.'),
+ 'UK:adv': ('yes','Register as a paramedic, then seek an endorsement','You register in the general paramedic scope. Critical care and extended care practice need a Council endorsement, and overseas experience can be assessed for equivalence.'),
+ 'IE:emt': ('no','Not eligible','The New Zealand standard is a paramedicine degree. Irish EMT training is well short of it.'),
+ 'IE:para': ('maybe','Likely with a degree, case by case','An Irish paramedic degree and PHECC registration is a strong case. Paramedics trained through the older in-service route are judged on their training and experience together.'),
+ 'IE:ap': ('maybe','Register as a paramedic first','You register in the general paramedic scope; Advanced Paramedic experience may support a later critical care endorsement.'),
+})
+V['united-kingdom'].update({
+ 'AU:grad': ('yes','Likely, through the HCPC international route','Australian paramedic degrees map well onto the HCPC standards, and NHS England has run pilots recruiting final-year Australian students. Expect to show recent practice.'),
+ 'AU:para': ('yes','Likely, through the HCPC international route','Australian degree paramedics are a familiar profile for the HCPC and NHS trusts. The HCPC may still set a test of competence, a structured conversation rather than an exam.'),
+ 'AU:icp': ('yes','Register as a paramedic; trusts set advanced roles','UK registration has one paramedic level. Specialist and critical care posts are advertised by trusts and air ambulance charities and usually want UK experience or Level 7 study.'),
+ 'NZ:emt': ('no','Not eligible','The HCPC registers paramedics only. A New Zealand EMT without paramedic registration would need a UK paramedic degree.'),
+ 'NZ:para': ('yes','Likely, through the HCPC international route','New Zealand degree paramedics are a familiar profile for the HCPC. Expect the standards-of-proficiency mapping, and possibly a test of competence.'),
+ 'NZ:icp': ('yes','Register as a paramedic; trusts set advanced roles','UK registration has one paramedic level. Critical care and extended care experience helps with specialist posts later.'),
+ 'IE:emt': ('no','Not eligible','The HCPC registers paramedics only, and Irish EMT training is far below the UK degree standard. You can live and work in the UK freely under the Common Travel Area, but not as a paramedic.'),
+ 'IE:para': ('yes','Likely with a degree','An Irish paramedic degree is close to the UK standard. Paramedics trained through the older in-service route are judged on training and experience together. No visa is needed.'),
+ 'IE:ap': ('yes','Register as a paramedic; trusts set advanced roles','UK registration has one paramedic level. Advanced Paramedic experience helps with specialist and critical care posts.'),
+})
+V['ireland'].update({
+ 'UK:grad': ('yes','Likely Paramedic recognition','PHECC compares your training with the Irish Paramedic standard. A UK paramedic degree is close to it, but the outcome is pass or fail with no adaptation period.'),
+ 'UK:para': ('yes','Likely Paramedic recognition','A UK paramedic degree is close to the Irish Paramedic standard. No visa is needed under the Common Travel Area.'),
+ 'UK:adv': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry: PHECC lists Irish Paramedic recognition plus two years’ practice first, and Advanced Paramedic training in the National Ambulance Service has been paused since 2023.'),
+ 'AU:grad': ('yes','Likely Paramedic recognition','An Australian paramedicine degree is close to the Irish Paramedic standard. Outcomes are pass or fail.'),
+ 'AU:para': ('yes','Likely Paramedic recognition','An Australian paramedicine degree is close to the Irish Paramedic standard. Paramedics are on the Critical Skills Occupations List for work permits.'),
+ 'AU:icp': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry, so apply at Paramedic.'),
+ 'NZ:emt': ('maybe','Apply at EMT level','PHECC compares your training with the Irish EMT standard for the level you choose.'),
+ 'NZ:para': ('yes','Likely Paramedic recognition','A New Zealand paramedicine degree is close to the Irish Paramedic standard. Outcomes are pass or fail.'),
+ 'NZ:icp': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry, so apply at Paramedic.'),
+})
+V['united-states'] = {
+ 'UK:grad': ('maybe','No direct recognition: assessment, then the US exam','HCPC registration does not carry across. Paramedics trained abroad can apply to the NREMT International Assessment Track (about US$1,500), then sit the NREMT exam and apply for a state licence. Work authorisation is a separate hurdle.'),
+ 'UK:para': ('maybe','No direct recognition: assessment, then the US exam','Expect the NREMT International Assessment Track, the NREMT exam and a state licence. The licence is the easier part; finding a visa route is usually harder.'),
+ 'UK:adv': ('maybe','Start as a paramedic','The US has no level above paramedic in the national model. Critical care and flight roles want US licensure, several years of 911 work and IBSC certification.'),
+ 'IE:emt': ('no','Expect to retrain in the US','The international assessment track is for paramedics. An Irish EMT would usually need a US EMT course before sitting the NREMT exam.'),
+ 'IE:para': ('maybe','No direct recognition: assessment, then the US exam','Expect the NREMT International Assessment Track, the NREMT exam and a state licence, then a visa route.'),
+ 'IE:ap': ('maybe','Start as a paramedic','The national model stops at paramedic; advanced skills come through employers and specialty certification.'),
+ 'AU:grad': ('maybe','Possible through a recruiter','Some US agencies recruit Australian paramedics and run the NREMT path for them, and Australians can use the E-3 visa if the job counts as a specialty occupation. Most want experience.'),
+ 'AU:para': ('yes','Australians have the easiest US route','Agencies recruit Australian paramedics, handle NREMT preparation and support the Australians-only E-3 visa. You can also go independently through the international assessment track.'),
+ 'AU:icp': ('maybe','Start as a paramedic','The national model stops at paramedic. Your ICP experience helps with flight and critical care roles later, which also want US 911 experience and IBSC certification.'),
+ 'NZ:emt': ('no','Expect to retrain in the US','The international assessment track is for paramedics. An EMT would usually need a US EMT course first.'),
+ 'NZ:para': ('maybe','No direct recognition: assessment, then the US exam','New Zealanders cannot use the E-3 visa. Expect the international assessment track, the NREMT exam, a state licence and an employer willing to sponsor.'),
+ 'NZ:icp': ('maybe','Start as a paramedic','The national model stops at paramedic; critical care roles want US experience and IBSC certification.'),
+ 'CA:pcp': ('maybe','Assessment, then the US exam','Canadian paramedics are one of the groups the NREMT International Assessment Track was built for. Passing it makes you eligible for the NREMT exam, then a state licence. There is no TN or working holiday route for paramedics.'),
+ 'CA:acp': ('maybe','Assessment, then the US exam','Your ACP education strengthens the assessment. The US paramedic level covers most ACP skills, depending on state and county protocols.'),
+ 'CA:ccp': ('maybe','Start as a paramedic','Flight and critical care roles want US licensure, several years of 911 work and IBSC certification.'),
+}
+
 if __name__ == '__main__':
     build()

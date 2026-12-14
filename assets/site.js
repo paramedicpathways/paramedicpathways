@@ -77,14 +77,62 @@
     }
     function valid(sel, v) { return $$('option', sel).some(function (o) { return o.value === v; }); }
 
+    /* Level lists per country of origin. Each level maps onto the older grad / qualified stage filter. */
+    var LEVELS = {
+      UK: [['grad','Newly qualified or graduate paramedic','grad'],['para','Paramedic','qualified'],['adv','Specialist or advanced paramedic','qualified']],
+      IE: [['emt','EMT','any'],['para','Paramedic','qualified'],['ap','Advanced paramedic','qualified']],
+      AU: [['grad','Graduate paramedic','grad'],['para','Paramedic','qualified'],['icp','Intensive care or critical care paramedic','qualified']],
+      NZ: [['emt','EMT','any'],['para','Paramedic','qualified'],['icp','CCP, ICP or ECP','qualified']],
+      CA: [['pcp','Primary Care Paramedic (PCP)','qualified'],['acp','Advanced Care Paramedic (ACP)','qualified'],['ccp','Critical Care Paramedic (CCP)','qualified']],
+      US: [['emt','EMT or AEMT','any'],['para','Paramedic','qualified'],['cc','Critical care or flight paramedic','qualified']]
+    };
+    var DEFAULT_LEVELS = [['grad','New graduate','grad'],['qualified','Qualified paramedic','qualified']];
+    var verdicts = {};
+    var vdata = $('#verdicts');
+    if (vdata) { try { verdicts = JSON.parse(vdata.textContent); } catch (e) {} }
+    var vbox = null;
+    var sitWrap = $('#situations');
+    if (sitWrap) {
+      vbox = document.createElement('div');
+      vbox.className = 'verdict'; vbox.hidden = true; vbox.setAttribute('aria-live', 'polite');
+      vbox.innerHTML = '<span class="label">Likely outcome for you</span><h3></h3><p></p>';
+      sitWrap.parentNode.insertBefore(vbox, sitWrap);
+    }
+    function fillLevels(F, keep) {
+      var list = LEVELS[F] || DEFAULT_LEVELS;
+      selStage.innerHTML = '';
+      var o0 = document.createElement('option'); o0.value = 'any'; o0.textContent = 'Not sure / any level'; selStage.appendChild(o0);
+      list.forEach(function (l) { var o = document.createElement('option'); o.value = l[0]; o.textContent = l[1]; selStage.appendChild(o); });
+      if (keep === 'qualified' || keep === 'grad') {
+        var hit = list.filter(function (l) { return l[2] === keep; })[0];
+        keep = hit ? hit[0] : 'any';
+      }
+      selStage.value = valid(selStage, keep) ? keep : 'any';
+    }
+    function stageOf(F, L) {
+      if (L === 'any') return 'any';
+      var hit = (LEVELS[F] || DEFAULT_LEVELS).filter(function (l) { return l[0] === L; })[0];
+      return hit ? hit[2] : 'any';
+    }
+
     var h = readHash();
     var f = h.from || store('pp_from') || '';
     var s = h.stage || store('pp_stage') || 'any';
     selFrom.value = valid(selFrom, f) ? f : '';
-    selStage.value = valid(selStage, s) ? s : 'any';
+    fillLevels(selFrom.value, s);
 
     function apply() {
-      var F = selFrom.value, S = selStage.value;
+      var F = selFrom.value, L = selStage.value, S = stageOf(F, L);
+      if (vbox) {
+        var v = verdicts[F + ':' + L];
+        vbox.hidden = !v;
+        document.body.classList.toggle('has-verdict', !!v);
+        if (v) {
+          vbox.className = 'verdict verdict-' + (v.t || 'maybe');
+          vbox.querySelector('h3').textContent = v.h;
+          vbox.querySelector('p').textContent = v.p;
+        }
+      }
       var specific = [], generic = [], fallback = [], always = [];
       items.forEach(function (el) {
         var froms = (el.getAttribute('data-from') || '').split(' ');
@@ -112,11 +160,11 @@
         showAll.textContent = allShown ? 'Show only my situation' : 'Show all situations';
       }
       store('pp_from', F);
-      store('pp_stage', S);
+      store('pp_stage', L);
       setRoute(F, dest);
-      try { history.replaceState(null, '', '#from=' + encodeURIComponent(F) + '&stage=' + encodeURIComponent(S)); } catch (e) {}
+      try { history.replaceState(null, '', '#from=' + encodeURIComponent(F) + '&stage=' + encodeURIComponent(L)); } catch (e) {}
     }
-    selFrom.addEventListener('change', function () { allShown = false; apply(); });
+    selFrom.addEventListener('change', function () { allShown = false; fillLevels(selFrom.value, stageOf(selFrom.value, selStage.value) === 'grad' ? 'grad' : 'any'); apply(); });
     selStage.addEventListener('change', function () { allShown = false; apply(); });
     if (showAll) showAll.addEventListener('click', function () { allShown = !allShown; apply(); });
     apply();

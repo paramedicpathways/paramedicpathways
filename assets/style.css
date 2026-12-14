@@ -420,3 +420,13 @@ body[data-country="US"] .subnav { --pc: var(--c-us); --ps: var(--cs-us); }
 .situation-common .subhead { margin: 1.6rem 0 .5rem; font-size: 1.1rem; }
 .situation-common .paytable-wrap { margin: 1rem 0; }
 .sec .wrap > .links { display: grid; gap: 4px; margin-top: 12px; font-weight: 600; }
+
+.verdict { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: 3px; padding: 16px 18px; display: grid; gap: 6px; }
+.verdict[hidden] { display: none; }
+.verdict h3 { font-size: 1.2rem; }
+.verdict-yes { border-left-color: var(--blue); }
+.verdict-maybe { border-left-color: #D99A00; }
+.verdict-no { border-left-color: var(--hv); }
+
+p.prose { display: block; }
+.has-verdict .inshort { display: none; }

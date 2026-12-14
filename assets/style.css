@@ -430,3 +430,6 @@ body[data-country="US"] .subnav { --pc: var(--c-us); --ps: var(--cs-us); }
 
 p.prose { display: block; }
 .has-verdict .inshort { display: none; }
+details.morefacts { margin-top: 14px; border-top: 1px solid var(--line); }
+details.morefacts > summary { cursor: pointer; font-weight: 600; padding: 12px 0; color: var(--link); }
+details.morefacts[open] > summary { margin-bottom: 4px; }

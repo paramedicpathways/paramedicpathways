@@ -227,7 +227,13 @@
         r.hidden = !ok;
         if (ok) { shown++; any = true; }
       });
-      groups.forEach(function (g) { g.hidden = !$$('.job-item', g).some(function (r) { return !r.hidden; }); });
+      groups.forEach(function (g) {
+        var n = $$('.job-item', g).filter(function (r) { return !r.hidden; }).length;
+        g.hidden = !n;
+        var gc = $('.jgcount', g); if (gc) gc.textContent = '(' + n + ')';
+        var jn = g.id ? document.querySelector('.jn[data-for="' + g.id + '"]') : null;
+        if (jn) { jn.textContent = '(' + n + ')'; jn.parentNode.hidden = !n; }
+      });
       var active = Object.keys(ctl).some(function (k) { return ctl[k].value; });
       countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' listings.';
       resetBtn.hidden = !active;

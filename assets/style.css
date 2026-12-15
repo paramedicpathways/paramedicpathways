@@ -456,3 +456,31 @@ details.morefacts[open] > summary { margin-bottom: 4px; }
 .totop:hover { background: #000; }
 .totop:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
 @media print { .totop { display: none; } }
+
+/* jobs: section heads, jump links, rolling cards and compact directory rows */
+.jjump { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 0; font-weight: 600; font-size: .95rem; }
+.jjump a[hidden] { display: none; }
+.jjump .jn, .jgcount { font-family: var(--font-data); font-weight: 500; font-size: .82rem; color: var(--muted); }
+.jobgroup { margin-top: 44px; scroll-margin-top: 72px; }
+.jghead { border-top: 2px solid var(--fg); padding-top: 16px; margin-bottom: 18px; display: grid; gap: 6px; }
+.jghead h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); }
+.jghead p { color: var(--muted); max-width: 70ch; }
+#open-adverts .kindtag { display: none; }
+.jtop .chip, .closetag, .kindtag { white-space: nowrap; }
+.jroll .jcard { border-top-style: dashed; background: var(--bg); }
+.jroll .kindtag { color: var(--blue); }
+.jlist .jgrid { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.jlist .jcard { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 12px 0; grid-template-columns: 9.5rem minmax(0, 1fr) auto; column-gap: 20px; row-gap: 2px; align-items: start; }
+.jlist .jcard > * { grid-column: 2; }
+.jlist .jcard > .jtop { grid-column: 1; grid-row: 1 / span 5; }
+.jlist .jcard > .jfoot { grid-column: 3; grid-row: 1 / span 5; align-self: center; margin: 0; }
+.jlist .jtop .kindtag, .jlist .jmeta, .jlist .jfoot .seen { display: none; }
+.jlist .jcard h3, .jobgroup.jlist .jcard h3 { font-size: 1.08rem; line-height: 1.25; }
+.jlist .jcard p { font-size: .95rem; }
+.jlist .jfoot .btn { background: none; border: 0; color: var(--link); padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.jlist .jfoot .btn:hover { background: none; color: var(--hv); }
+@media (max-width: 640px) {
+  .jlist .jcard { grid-template-columns: minmax(0, 1fr); }
+  .jlist .jcard > *, .jlist .jcard > .jtop, .jlist .jcard > .jfoot { grid-column: 1; grid-row: auto; }
+  .jlist .jcard > .jfoot { margin-top: 4px; }
+}

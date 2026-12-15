@@ -50,13 +50,13 @@ V['australia'] = {
 V['new-zealand'] = {
  'AU:grad': ('yes','Registration through Trans-Tasman mutual recognition','You must be registered in Australia first. Then you hold deemed registration once the Council has your documents.'),
  'AU:para': ('yes','Registration through Trans-Tasman mutual recognition','Current Australian registration lets you register without a competence review. Lapsed registration does not qualify.'),
- 'AU:icp': ('yes','Register as a paramedic, then seek an endorsement or authority','Registration is through Trans-Tasman recognition. Critical care and extended care practice need a Council endorsement or an employer authority to practise.'),
+ 'AU:icp': ('yes','Register as a paramedic, then seek an endorsement','Registration is through Trans-Tasman recognition. The New Zealand intensive care endorsement was grandparented to paramedics already practising as ICPs and closed to new applicants in December 2026, so apply for the critical care or extended care endorsement if your qualification is comparable, and get an employer authority to practise.'),
  'CA:pcp': ('no','Unlikely on a PCP qualification alone','The Council compares overseas qualifications with the New Zealand paramedicine degree, case by case, and gives no preliminary view. A PCP programme is unlikely to be found equivalent on its own; recent experience and further study help. It may refer you to a short competence assessment rather than a new degree.'),
  'CA:acp': ('maybe','Possible, case by case','An ACP qualification with experience is a stronger case against the New Zealand degree standard. If your evidence falls short, the Council may refer you to its competence assessment.'),
- 'CA:ccp': ('maybe','Possible, case by case','The Council judges your qualifications and experience together. Critical care practice in New Zealand also needs a Council endorsement or employer authority.'),
+ 'CA:ccp': ('maybe','Possible, case by case','The Council judges your qualifications and experience together. Critical care practice also needs the Council’s critical care endorsement, through its overseas pathway, and an employer authority to practise.'),
  'US:emt': ('no','Not eligible','The New Zealand standard is a paramedicine degree, and EMT training is well short of it.'),
  'US:para': ('maybe','Depends on your degree','The Council compares your qualification with the New Zealand paramedicine degree, case by case. A certificate is unlikely to be found equivalent, an associate degree with experience is a stronger case, and a paramedic bachelor’s is the closest match.'),
- 'US:cc': ('maybe','Possible, case by case','The Council weighs your degree level and experience together. Critical care practice also needs an endorsement or employer authority.'),
+ 'US:cc': ('maybe','Possible, case by case','The Council weighs your degree level and experience together. Critical care practice also needs the Council’s critical care endorsement and an employer authority to practise.'),
 }
 
 # ---------------- Destination: UK (Canada and US origins so far) ----------------
@@ -99,10 +99,10 @@ def build():
 V['new-zealand'].update({
  'UK:grad': ('yes','Likely, once you are HCPC-registered','The Council judges overseas paramedics case by case against its competence standards. A UK paramedic degree with HCPC registration is the profile New Zealand employers ask for; you need recent practice evidence, so a new graduate may be asked for more.'),
  'UK:para': ('yes','Likely, case by case','A UK paramedic degree, HCPC registration and frontline experience usually map well onto the Council’s competence standards. If gaps show, the Council may set a short competence assessment rather than a new degree.'),
- 'UK:adv': ('yes','Register as a paramedic, then seek an endorsement','You register in the general paramedic scope. Critical care and extended care practice need a Council endorsement, and overseas experience can be assessed for equivalence.'),
+ 'UK:adv': ('yes','Register as a paramedic, then seek an endorsement','You register in the general paramedic scope. Critical care and extended care practice need a Council endorsement, which you can apply for through the overseas pathway. The intensive care endorsement is closed: it was grandparented to paramedics already practising as ICPs in New Zealand.'),
  'IE:emt': ('no','Not eligible','The New Zealand standard is a paramedicine degree. Irish EMT training is well short of it.'),
  'IE:para': ('maybe','Likely with a degree, case by case','An Irish paramedic degree and PHECC registration is a strong case. Paramedics trained through the older in-service route are judged on their training and experience together.'),
- 'IE:ap': ('maybe','Register as a paramedic first','You register in the general paramedic scope; Advanced Paramedic experience may support a later critical care endorsement.'),
+ 'IE:ap': ('maybe','Register as a paramedic first','You register in the general paramedic scope; Advanced Paramedic experience may support a later critical care endorsement. The intensive care endorsement is closed to new applicants.'),
 })
 V['united-kingdom'].update({
  'AU:grad': ('yes','Likely, through the HCPC international route','Australian paramedic degrees map well onto the HCPC standards, and NHS England has run pilots recruiting final-year Australian students. Expect to show recent practice.'),

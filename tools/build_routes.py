@@ -54,6 +54,32 @@ def cmp_cell(row, c):
 tpl = open('about/index.html').read()
 
 
+# Route-specific facts where the destination's general rows do not apply to this origin
+OVERRIDE = {
+    'new-zealand-to-australia': {
+        'reg': 'Register through Trans-Tasman mutual recognition: apply to Ahpra with your current Paramedic Council registration, with no qualification assessment. Ahpra aims to decide New Zealand applications within 30 days.',
+        'rtw': 'New Zealand citizens can live and work in Australia without applying for a visa: the Special Category Visa (subclass 444) is granted on arrival.',
+        'visa': 'No visa application for New Zealand citizens; the Special Category Visa (subclass 444) is granted on arrival. Other nationals need a work visa such as the Skills in Demand (subclass 482) visa, AUD 4,015 for the main applicant.',
+    },
+    'australia-to-new-zealand': {
+        'reg': 'Register through Trans-Tasman mutual recognition: apply to the Paramedic Council with your current Ahpra registration, for NZ$450.',
+        'rtw': 'Australian citizens and permanent residents can live and work in New Zealand without applying for a visa in advance; a resident visa is granted on arrival.',
+        'visa': 'No visa application for Australian citizens; a resident visa is granted on arrival. Other nationals usually need an Accredited Employer Work Visa, from about NZ$1,540.',
+    },
+    'ireland-to-uk': {
+        'rtw': 'Irish citizens can live and work in the UK without a visa under the Common Travel Area.',
+        'visa': 'No visa for Irish citizens. Other nationals registered in Ireland need a Health and Care Worker visa: £324 for up to three years or £628 for longer.',
+    },
+    'us-to-canada': {
+        'rtw': 'Express Entry (paramedics are NOC 32102), provincial nominee programmes or an employer-specific work permit. US citizens cannot use International Experience Canada working holidays.',
+        'visa': 'Express Entry: CAD 990, plus the CAD 600 right of permanent residence fee and CAD 85 for biometrics. US citizens are not eligible for an IEC working holiday.',
+    },
+    'australia-and-new-zealand-to-uk': {
+        'rtw': 'Aged 18 to 35: the Youth Mobility Scheme gives up to three years with no sponsor. Otherwise a Health and Care Worker visa, which needs a job offer and sponsorship.',
+    },
+}
+
+
 def page(slug, origins, dest, olabel):
     dpage = open(f'countries/{SLUG[dest]}/index.html').read()
     dstamp = re.search(r'<span class="stamp">(Checked [A-Za-z]+ \d{4})</span>', section(dpage, 'situation') + section(dpage, 'essentials'))
@@ -69,6 +95,8 @@ def page(slug, origins, dest, olabel):
     rtw = cmp_cell('Right to work', dest)
     visa = cmp_cell('Visa cost and time', dest)
     reg = cmp_cell('Overseas route and cost', dest)
+    o = OVERRIDE.get(slug, {})
+    rtw, visa, reg = o.get('rtw', rtw), o.get('visa', visa), o.get('reg', reg)
     dn = TITLE_NAME[dest]
     h1 = f'Moving from {olabel} to {dn} as a paramedic'
     title = f'Paramedic moving from {olabel} to {dn}: registration, visa and costs'
@@ -99,7 +127,7 @@ def page(slug, origins, dest, olabel):
                     '<p>Official fees for one applicant, before travel, translations, police checks and English tests. Confirm on the official page before you pay.</p></div>'
                     f'<div class="paytable-wrap">{costs.group(0)}</div>' + (f'<p class="note">{costs_note.group(1)}</p>' if costs_note else '') + '</div></section>')
     if visa:
-        body.append(f'<section class="sec" id="visa"><div class="wrap"><div class="sec-head"><span class="label">Visa</span><h2>Visa cost and time</h2></div><div class="prose"><p>{visa}</p></div></div></section>')
+        body.append(f'<section class="sec" id="visa"><div class="wrap"><div class="sec-head"><span class="label">Visa</span><h2>Visa cost and time</h2></div><div class="prose">{visa if visa.lstrip().startswith('<p') else '<p>' + visa + '</p>'}</div></div></section>')
     others = [r for r in ROUTES if r[0] != slug and (r[2] == dest or set(r[1]) & set(origins))]
     body.append('<section class="sec" id="more"><div class="wrap"><div class="sec-head"><span class="label">Keep reading</span><h2>Next steps</h2></div><ul class="plain">'
                 f'<li><a href="{P}countries/{SLUG[dest]}/index.html">The full {GN[dest]} guide</a>, with regions, pay, training and every official source</li>'

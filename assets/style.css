@@ -450,3 +450,9 @@ details.morefacts[open] > summary { margin-bottom: 4px; }
 }
 @media (max-width: 720px) { .nzpay tr { grid-template-columns: 1fr 1fr; } .nzpay td[data-label="Source"] { font-size: .85rem; color: var(--muted); } }
 @media (max-width: 720px) { .levelgrid td[data-label="Agreement"], .levelgrid td[data-label="Typical paramedic role"] { grid-column: 1 / -1; } .levelgrid.cols3 tr { grid-template-columns: 1fr 1fr 1fr; } }
+/* back to top */
+.totop { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: 999px; background: var(--fg); color: #fff; font: inherit; font-size: .9rem; font-weight: 600; box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; }
+.totop[hidden] { display: none; }
+.totop:hover { background: #000; }
+.totop:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+@media print { .totop { display: none; } }

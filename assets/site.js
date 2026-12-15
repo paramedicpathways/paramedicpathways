@@ -362,3 +362,21 @@
   if (!nav || !hero || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) { nav.classList.toggle('is-stuck', !e[0].isIntersecting); }).observe(hero);
 })();
+
+/* Back to top */
+(function () {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'totop'; b.setAttribute('aria-label', 'Back to top'); b.hidden = true;
+  b.innerHTML = '<span aria-hidden="true">&uarr;</span> Top';
+  b.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    var m = document.getElementById('main'); if (m) { m.setAttribute('tabindex', '-1'); m.focus({ preventScroll: true }); }
+  });
+  document.body.appendChild(b);
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { b.hidden = window.scrollY < 900; ticking = false; });
+  }, { passive: true });
+})();

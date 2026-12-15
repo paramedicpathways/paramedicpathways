@@ -148,6 +148,7 @@
       });
       var show = specific.concat(generic);
       if (!specific.length) show = show.concat(fallback);
+      if (!specific.length && !fallback.length && S === 'any') items.forEach(function (el) { if ((el.getAttribute('data-from') || '').split(' ').indexOf('*') !== -1 && show.indexOf(el) === -1) show.push(el); });
       show = show.concat(always);
       $$('.situation-common tr[data-from]').forEach(function (tr) {
         var codes = tr.getAttribute('data-from').split(' ');

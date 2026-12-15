@@ -502,3 +502,7 @@ dl.sumlist > dd { font-size: .98rem; }
 
 .levelgrid td[data-label="Notes"], .levelgrid td[data-label="Typical paramedic role"], .levelgrid td[data-label="Agreement"] { font-family: var(--font-body); white-space: normal; }
 @media (max-width: 720px) { .levelgrid td:empty { display: none; } }
+
+/* Canada province jump links */
+.provjump { margin: 0 0 18px; }
+.region { scroll-margin-top: 72px; }

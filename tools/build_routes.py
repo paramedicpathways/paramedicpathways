@@ -90,7 +90,7 @@ def page(slug, origins, dest, olabel):
         'Do not resign, book flights or sign a lease until your registration and visa are confirmed in writing.',
     ]
     body.append('<section class="sec" id="steps"><div class="wrap"><div class="sec-head"><span class="label">Step by step</span><h2>The order to do things in</h2></div><ol class="steps">'
-                + ''.join(f'<li>{s}</li>' for s in steps) + '</ol></div></section>')
+                + ''.join(f'<li><span>{s}</span></li>' for s in steps) + '</ol></div></section>')
     if keep:
         body.append('<section class="sec" id="essentials"><div class="wrap"><div class="sec-head"><span class="label">Essentials</span><h2>Registration in ' + dn + '</h2></div><div class="facts">'
                     + ''.join(f'<div class="fact"><span class="label">{a}</span><span>{b}</span></div>' for a, b in keep) + '</div></div></section>')

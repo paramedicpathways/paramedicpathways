@@ -484,3 +484,18 @@ details.morefacts[open] > summary { margin-bottom: 4px; }
   .jlist .jcard > *, .jlist .jcard > .jtop, .jlist .jcard > .jfoot { grid-column: 1; grid-row: auto; }
   .jlist .jcard > .jfoot { margin-top: 4px; }
 }
+
+/* summary lists: label and value rows (converted from labelled bullet lists) */
+dl.sumlist { margin: 0; display: grid; grid-template-columns: minmax(8.5rem, 12rem) minmax(0, 1fr); border-top: 1px solid var(--line); max-width: 880px; }
+dl.sumlist > dt, dl.sumlist > dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dl.sumlist > dt { font-weight: 650; padding-right: 18px; line-height: 1.35; padding-top: 11px; }
+dl.sumlist > dd { font-size: .98rem; }
+.region dl.sumlist, .situation dl.sumlist, .gcard dl.sumlist, .cards dl.sumlist { grid-template-columns: minmax(0, 1fr); }
+.region dl.sumlist > dt, .situation dl.sumlist > dt, .gcard dl.sumlist > dt, .cards dl.sumlist > dt { border-bottom: 0; padding-bottom: 0; }
+.region dl.sumlist > dd, .situation dl.sumlist > dd, .gcard dl.sumlist > dd, .cards dl.sumlist > dd { padding-top: 2px; }
+.region dl.sumlist > dd { font-size: .95rem; }
+@media (max-width: 640px) {
+  dl.sumlist { grid-template-columns: minmax(0, 1fr); }
+  dl.sumlist > dt { border-bottom: 0; padding-bottom: 0; }
+  dl.sumlist > dd { padding-top: 2px; }
+}

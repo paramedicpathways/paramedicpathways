@@ -77,7 +77,7 @@ def page(slug, origins, dest, olabel):
     P = '../../'
     body = []
     body.append(f'<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="{P}index.html">Home</a><span aria-hidden="true">/</span><a href="{P}routes/index.html">Routes</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(olabel[0].upper()+olabel[1:])} to {dn}</span></nav>'
-                f'<div class="sec-head"><h1>{h1}</h1><p>A summary for paramedics registered in {olabel} who want to work in {dn}: what the regulator needs, how you get the right to work, what it costs and how long it takes. Everything here comes from our <a href="{P}countries/{SLUG[dest]}/index.html">{GN[dest]} guide</a>, where each point links to its official source.</p></div></div></section>')
+                f'<div class="sec-head"><h1>{h1}</h1><p>Registration, right to work, costs and timing for paramedics registered in {olabel}. Taken from the <a href="{P}countries/{SLUG[dest]}/index.html">{GN[dest]} guide</a>, which links each point to its official source.</p></div></div></section>')
     if blocks:
         body.append('<section class="sec" id="route"><div class="wrap"><div class="sec-head"><span class="label">Your route</span><h2>What changes for you</h2>'
                     + (f'<span class="stamp">{dstamp.group(1)}</span>' if dstamp else '') + '</div><div class="situations">'

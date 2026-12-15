@@ -51,7 +51,7 @@ V['new-zealand'] = {
  'AU:grad': ('yes','Registration through Trans-Tasman mutual recognition','You must be registered in Australia first. Then you hold deemed registration once the Council has your documents.'),
  'AU:para': ('yes','Registration through Trans-Tasman mutual recognition','Current Australian registration lets you register without a competence review. Lapsed registration does not qualify.'),
  'AU:icp': ('yes','Register as a paramedic, then seek an endorsement or authority','Registration is through Trans-Tasman recognition. Critical care and extended care practice need a Council endorsement or an employer authority to practise.'),
- 'CA:pcp': ('maybe','Unlikely on a PCP qualification alone','The Council compares overseas qualifications with the New Zealand paramedicine degree, case by case, and gives no preliminary view. A PCP programme is unlikely to be found equivalent on its own; recent experience and further study help. It may refer you to a short competence assessment rather than a new degree.'),
+ 'CA:pcp': ('no','Unlikely on a PCP qualification alone','The Council compares overseas qualifications with the New Zealand paramedicine degree, case by case, and gives no preliminary view. A PCP programme is unlikely to be found equivalent on its own; recent experience and further study help. It may refer you to a short competence assessment rather than a new degree.'),
  'CA:acp': ('maybe','Possible, case by case','An ACP qualification with experience is a stronger case against the New Zealand degree standard. If your evidence falls short, the Council may refer you to its competence assessment.'),
  'CA:ccp': ('maybe','Possible, case by case','The Council judges your qualifications and experience together. Critical care practice in New Zealand also needs a Council endorsement or employer authority.'),
  'US:emt': ('no','Not eligible','The New Zealand standard is a paramedicine degree, and EMT training is well short of it.'),
@@ -65,7 +65,7 @@ V['united-kingdom'] = {
  'CA:acp': ('maybe','A stronger case','ACP education plus experience is closer to the UK standard of proficiency. The HCPC can still refuse or set a test of competence, and NHS trusts usually ask for a degree.'),
  'CA:ccp': ('maybe','A stronger case','The HCPC assesses your whole training and experience. UK registration has one paramedic level; advanced and critical care roles are set by employers.'),
  'US:emt': ('no','Not eligible','The HCPC registers paramedics only, and EMT or AEMT training is far below the UK standard.'),
- 'US:para': ('maybe','Possible, but expect close scrutiny','The HCPC weighs training and experience against its standards. UK paramedics train to degree level, so certificate-trained paramedics have found registration hard; an associate degree with experience helps and a bachelor’s is the strongest case.'),
+ 'US:para': ('maybe','Possible, but expect close scrutiny','The HCPC weighs training and experience against its standards. UK paramedics train to degree level, so a certificate may struggle to meet the standards; an associate degree with experience helps and a bachelor’s is the strongest case.'),
  'US:cc': ('maybe','Depends on your education','Experience counts, but the HCPC looks at your underlying education too. UK registration has one paramedic level.'),
 }
 
@@ -118,7 +118,7 @@ V['united-kingdom'].update({
 V['ireland'].update({
  'UK:grad': ('yes','Likely Paramedic recognition','PHECC compares your training with the Irish Paramedic standard. A UK paramedic degree is close to it, but the outcome is pass or fail with no adaptation period.'),
  'UK:para': ('yes','Likely Paramedic recognition','A UK paramedic degree is close to the Irish Paramedic standard. No visa is needed under the Common Travel Area.'),
- 'UK:adv': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry: PHECC lists Irish Paramedic recognition plus two years’ practice first, and Advanced Paramedic training in the National Ambulance Service has been paused since 2023.'),
+ 'UK:adv': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry: PHECC lists Irish Paramedic recognition plus two years’ practice first.'),
  'AU:grad': ('yes','Likely Paramedic recognition','An Australian paramedicine degree is close to the Irish Paramedic standard. Outcomes are pass or fail.'),
  'AU:para': ('yes','Likely Paramedic recognition','An Australian paramedicine degree is close to the Irish Paramedic standard. Paramedics are on the Critical Skills Occupations List for work permits.'),
  'AU:icp': ('maybe','Paramedic level first','Advanced Paramedic has no direct entry, so apply at Paramedic.'),

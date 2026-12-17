@@ -506,3 +506,35 @@ dl.sumlist > dd { font-size: .98rem; }
 /* Canada province jump links */
 .provjump { margin: 0 0 18px; }
 .region { scroll-margin-top: 72px; }
+
+/* HEMS page: map of UK air ambulance bases */
+.hm-layout { display: grid; gap: 28px; align-items: start; }
+@media (min-width: 980px) { .hm-layout { grid-template-columns: minmax(320px, 420px) 1fr; } }
+@media (min-width: 980px) and (min-height: 860px) { .hemsmap { position: sticky; top: 76px; } }
+.hemsmap { margin: 0; }
+@media (max-width: 600px) { .hemsmap { margin-inline: -16px; } }
+.hm-svg { display: block; width: 100%; height: auto; max-width: 460px; margin-inline: auto; }
+.hm-uk { fill: var(--band); stroke: rgba(15,92,90,.38); stroke-width: .6; stroke-linejoin: round; }
+.hm-other { fill: #EDF0EE; stroke: rgba(15,92,90,.14); stroke-width: .5; stroke-linejoin: round; }
+.hm-inset { fill: none; stroke: rgba(15,92,90,.32); stroke-width: .8; stroke-dasharray: 3 2; }
+.hm-b { cursor: pointer; }
+.hm-b .hit { fill: transparent; }
+.hm-b .halo { fill: #fff; stroke: #fff; stroke-width: 3.4; stroke-linejoin: round; }
+.hm-b .fg { fill: var(--hot); }
+.hm-b.sas .fg { fill: var(--blue); }
+.hm-b .ic { transform-box: fill-box; transform-origin: center; transition: transform .12s ease; }
+.hm-b:hover .ic, .hm-b:focus .ic, .hm-b.on .ic { transform: scale(1.35); }
+.hm-b:hover .fg, .hm-b:focus .fg, .hm-b.on .fg { fill: var(--hv); }
+.hm-b.sas:hover .fg, .hm-b.sas:focus .fg, .hm-b.sas.on .fg { fill: #0B4442; }
+.hm-b:focus { outline: none; }
+.hm-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: .7rem 0 .4rem; font-size: .86rem; color: var(--muted); }
+.hm-key { display: inline-flex; align-items: center; gap: 6px; }
+.hm-key svg { width: 18px; height: 18px; fill: var(--hot); }
+.hm-key.sas svg { fill: var(--blue); }
+.hm-readout { min-height: 3em; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: .92rem; text-align: center; }
+.hm-readout strong { font-weight: 650; }
+.hm-list .paytable-wrap { margin-top: 0; }
+.hm-nat { fill: none; stroke: rgba(15,92,90,.55); stroke-width: .9; stroke-linejoin: round; stroke-dasharray: 3 1.6; }
+.tm-reg { cursor: pointer; }
+.tm-reg path { stroke: #fff; stroke-width: .8; stroke-linejoin: round; }
+.tm-reg:hover path, .tm-reg.on path { stroke: var(--hv); stroke-width: 1.4; }

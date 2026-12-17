@@ -107,7 +107,7 @@ def page(slug, origins, dest, olabel):
     body.append(f'<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="{P}index.html">Home</a><span aria-hidden="true">/</span><a href="{P}routes/index.html">Routes</a><span aria-hidden="true">/</span><span aria-current="page">{html.escape(olabel[0].upper()+olabel[1:])} to {dn}</span></nav>'
                 f'<div class="sec-head"><h1>{h1}</h1><p>Registration, right to work, costs and timing for paramedics registered in {olabel}. Taken from the <a href="{P}countries/{SLUG[dest]}/index.html">{GN[dest]} guide</a>, which links each point to its official source.</p></div></div></section>')
     if blocks:
-        body.append('<section class="sec" id="route"><div class="wrap"><div class="sec-head"><span class="label">Your route</span><h2>What changes for you</h2>'
+        body.append('<section class="sec" id="route"><div class="wrap"><div class="sec-head"><h2>What changes for you</h2>'
                     + (f'<span class="stamp">{dstamp.group(1)}</span>' if dstamp else '') + '</div><div class="situations">'
                     + ''.join(f'<article class="situation">{b}</article>' for b in blocks) + '</div></div></section>')
     steps = [
@@ -117,19 +117,19 @@ def page(slug, origins, dest, olabel):
         f'Find a post and apply. See current <a href="{P}jobs/index.html#country={dest}">jobs in {dn}</a>.',
         'Do not resign, book flights or sign a lease until your registration and visa are confirmed in writing.',
     ]
-    body.append('<section class="sec" id="steps"><div class="wrap"><div class="sec-head"><span class="label">Step by step</span><h2>The order to do things in</h2></div><ol class="steps">'
+    body.append('<section class="sec" id="steps"><div class="wrap"><div class="sec-head"><h2>The order to do things in</h2></div><ol class="steps">'
                 + ''.join(f'<li><span>{s}</span></li>' for s in steps) + '</ol></div></section>')
     if keep:
-        body.append('<section class="sec" id="essentials"><div class="wrap"><div class="sec-head"><span class="label">Essentials</span><h2>Registration in ' + dn + '</h2></div><div class="facts">'
+        body.append('<section class="sec" id="essentials"><div class="wrap"><div class="sec-head"><h2>Registration in ' + dn + '</h2></div><div class="facts">'
                     + ''.join(f'<div class="fact"><span class="label">{a}</span><span>{b}</span></div>' for a, b in keep) + '</div></div></section>')
     if costs:
-        body.append('<section class="sec" id="costs"><div class="wrap"><div class="sec-head"><span class="label">Costs and time</span><h2>What it costs and how long it takes</h2><span class="stamp">Checked December 2026</span>'
+        body.append('<section class="sec" id="costs"><div class="wrap"><div class="sec-head"><h2>What it costs and how long it takes</h2><span class="stamp">Checked December 2026</span>'
                     '<p>Official fees for one applicant, before travel, translations, police checks and English tests. Confirm on the official page before you pay.</p></div>'
                     f'<div class="paytable-wrap">{costs.group(0)}</div>' + (f'<p class="note">{costs_note.group(1)}</p>' if costs_note else '') + '</div></section>')
     if visa:
-        body.append(f'<section class="sec" id="visa"><div class="wrap"><div class="sec-head"><span class="label">Visa</span><h2>Visa cost and time</h2></div><div class="prose">{visa if visa.lstrip().startswith('<p') else '<p>' + visa + '</p>'}</div></div></section>')
+        body.append(f'<section class="sec" id="visa"><div class="wrap"><div class="sec-head"><h2>Visa cost and time</h2></div><div class="prose">{visa if visa.lstrip().startswith('<p') else '<p>' + visa + '</p>'}</div></div></section>')
     others = [r for r in ROUTES if r[0] != slug and (r[2] == dest or set(r[1]) & set(origins))]
-    body.append('<section class="sec" id="more"><div class="wrap"><div class="sec-head"><span class="label">Keep reading</span><h2>Next steps</h2></div><ul class="plain">'
+    body.append('<section class="sec" id="more"><div class="wrap"><div class="sec-head"><h2>Next steps</h2></div><ul class="plain">'
                 f'<li><a href="{P}countries/{SLUG[dest]}/index.html">The full {GN[dest]} guide</a>, with regions, pay, training and every official source</li>'
                 f'<li><a href="{P}jobs/index.html#country={dest}">Current paramedic jobs in {dn}</a></li>'
                 f'<li><a href="{P}compare/index.html">Compare all six countries side by side</a></li>'

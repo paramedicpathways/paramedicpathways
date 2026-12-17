@@ -1,15 +1,16 @@
-/* Paramedic Pathways. Theme D "Clinical Teal": paper white, sage bands, deep teal, vermilion accent. Each country keeps its own small accent colour. */
+/* Paramedic Pathways. Guidebook theme: warm paper, serif text, sans for the interface, ink rules instead of boxes. Deep teal links, vermilion accents, one colour per country. */
 :root {
   color-scheme: light;
   --band: #E4EEEA; --band-2: #FFFFFF; --on-band: #16191C; --on-band-muted: #4A5552; --band-line: rgba(15,92,90,.22); --hot: #DF572A; --hot-on-dark: #A23816;
-  --bg: #FAFAF7; --surface: #FFFFFF; --fg: #16191C; --muted: #5A6461; --line: #DCE3E0;
+  --bg: #FBF9F4; --surface: #FFFEFB; --fg: #1C1B19; --muted: #5E5A52; --line: #E2DDD2;
   --blue: #0F5C5A; --blue-soft: #E4EEEA; --hv: #BB421D; --warn-bg: #FFF4D6; --link: #0F5C5A; --on-blue: #FFFFFF;
   --c-uk: #355695; --cs-uk: #E5EBF6; --c-nz: #3E4349; --cs-nz: #E8ECF0; --c-au: #8A6410; --cs-au: #F6EBD3; --c-ie: #5A6C22; --cs-ie: #E9EFDB; --c-ca: #AF3D36; --cs-ca: #F8E3DF; --c-us: #6B4E9B; --cs-us: #ECE6F4;
   --cl-uk: #355695; --cl-nz: #3E4349; --cl-au: #8A6410; --cl-ie: #5A6C22; --cl-ca: #AF3D36; --cl-us: #6B4E9B;
   --radius: 4px;
-  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-data: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -337,11 +338,11 @@ footer.site-footer a { color: var(--on-band); }
 @media (max-width: 720px) { .texttable caption { display: block; width: 100%; } }
 
 /* self-hosted fonts */
-@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/BarlowCondensed-SemiBold.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 700 800; font-style: normal; font-display: swap; src: url("fonts/BarlowCondensed-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-style: normal; font-display: swap; src: url("fonts/SourceSerif4.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-style: normal; font-display: swap; src: url("fonts/SourceSerif4-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-style: italic; font-display: swap; src: url("fonts/SourceSerif4-Italic.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-style: italic; font-display: swap; src: url("fonts/SourceSerif4-Italic-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-style: normal; font-display: swap; src: url("fonts/SourceSans3.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
-@font-face { font-family: "IBM Plex Mono"; font-weight: 500 600; font-style: normal; font-display: swap; src: url("fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
 
 /* skip link and focus */
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--blue); color: #FFFFFF; padding: 10px 16px; border-radius: var(--radius); font-weight: 600; text-decoration: none; }
@@ -538,3 +539,118 @@ dl.sumlist > dd { font-size: .98rem; }
 .tm-reg { cursor: pointer; }
 .tm-reg path { stroke: #fff; stroke-width: .8; stroke-linejoin: round; }
 .tm-reg:hover path, .tm-reg.on path { stroke: var(--hv); stroke-width: 1.4; }
+/* UK page: trust map with the list in a drop-down below */
+@media (min-width: 980px) { .tm-layout { grid-template-columns: 1fr; } }
+.tm-layout { gap: 0; }
+.tm-layout .tmap { max-width: 460px; margin-inline: auto; width: 100%; }
+@media (max-width: 600px) { .tm-layout .tmap { margin-inline: -16px; width: auto; } }
+.tm-more .paytable-wrap { margin-top: 4px; }
+.tm-more { margin-bottom: 22px; }
+@media (max-width: 720px) {
+  .tm-more .texttable td::before { display: none; }
+  .tm-more .texttable tr { border-bottom: 1px solid var(--line); padding: .45rem 0; }
+  .tm-more .texttable th, .tm-more .texttable td { padding: .05rem .2rem; font-size: .88rem; }
+}
+
+/* ------------------------------------------------------------------
+   Guidebook layer. Cues taken from print reference books and from
+   plain, text-first public sites: one serif for reading, a sans for
+   controls and data, hairline and double rules rather than shadows,
+   modest headings, no decorative tints behind headlines.
+   ------------------------------------------------------------------ */
+body { font-size: 18px; line-height: 1.6; font-kerning: normal; text-rendering: optimizeLegibility; }
+@media (max-width: 520px) { body { font-size: 17px; } }
+::selection { background: #F3D9CC; }
+a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+h1 { font-size: clamp(2.15rem, 4.6vw, 3.35rem); line-height: 1.06; letter-spacing: -0.018em; font-weight: 600; }
+h2 { font-size: clamp(1.55rem, 2.9vw, 2.1rem); }
+h3 { font-size: 1.22rem; letter-spacing: -0.005em; }
+
+/* interface text in the sans */
+.site-header nav, .subnav, label, select, input, textarea, button, .btn, .linkbtn, .stn, .chip, .crumbs,
+.card .go, .card .reg, footer.site-footer nav, .hm-readout, .hm-legend, .draft-bar, .cmp-chip, .jmeta, .jfacts,
+.jcount, .kindtag, .closetag, .featured .tag, .texttable th, .texttable td, .paytable, .formnote, .hero-cta,
+details > summary, .linkrow, .region .links, .jfoot, .flag, .note.small, .small { font-family: var(--font-ui); }
+
+/* small labels: quiet sans capitals, used only for terms in fact lists */
+.label { font-family: var(--font-ui); font-size: .74rem; font-weight: 650; letter-spacing: .08em; color: var(--link); }
+.stamp { font-family: var(--font-body); font-style: italic; font-size: .92rem; letter-spacing: 0; color: var(--muted); }
+
+/* masthead: serif name over a double rule */
+.draft-bar { font-size: .8rem; letter-spacing: .01em; padding: 6px 16px; background: #1C1B19; }
+.site-header { border-bottom: 3px double var(--fg); }
+.site-header .wrap { padding-block: 18px 16px; }
+.brand { font-family: var(--font-display); text-transform: none; letter-spacing: -0.01em; font-size: 1.45rem; font-weight: 650; color: var(--fg); }
+.brand span { margin-left: .22em; font-style: italic; font-weight: 500; color: var(--hv); }
+.site-header nav { font-size: .95rem; gap: 4px 24px; }
+.site-header nav a { opacity: 1; color: var(--fg); }
+.site-header nav a[aria-current="page"] { border-bottom-color: var(--hv); }
+.route { border-top: 0; border-bottom: 1px solid var(--line); }
+.stn { font-size: .82rem; letter-spacing: .02em; }
+.mstn text { font-family: var(--font-ui); letter-spacing: .04em; }
+.mstn .nm { font-family: var(--font-body); font-style: italic; font-size: 13px; letter-spacing: 0; }
+
+/* page openings sit on the paper, closed by a rule */
+.hero, .country-hero, .page-head { background: var(--bg); border-bottom: 1px solid var(--line); }
+.country-hero::after { content: none !important; }
+.country-hero { padding-block: 40px 44px; }
+.country-hero h1 { max-width: 20ch; }
+.country-hero .lead, .hero-home .lead, .page-head p { font-size: 1.15rem; color: #3D3A35; max-width: 60ch; }
+.page-head { padding-block: 40px 44px; }
+.page-head h1 { font-size: clamp(2.1rem, 4.4vw, 3.2rem); }
+.hero-home { padding-block: 12px 52px; }
+.hero-home h1 { font-size: clamp(2.3rem, 4.8vw, 3.6rem); }
+.hero-copy { gap: 18px; }
+.hero-copy h1 em { color: inherit; font-style: italic; font-weight: 500; }
+.hero-cta a:not(.btn) { font-weight: 600; color: var(--link); }
+.hero .picker { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--fg); border-radius: 2px; box-shadow: none; padding: 24px 24px 22px; gap: 14px; }
+.hero .picker h2 { font-size: 1.5rem; margin: 0; }
+.crumbs { font-size: .85rem; letter-spacing: .02em; text-transform: none; }
+
+/* sections */
+section.sec { padding-block: 56px; }
+.sec-head { gap: 10px; margin-bottom: 26px; }
+.sec-head p { font-size: 1.04rem; }
+.sec-head h2 { padding-top: 0; }
+.prose-lead { max-width: 64ch; font-size: 1.08rem; margin-top: 6px; }
+.prose-lead + .prose-lead { margin-top: 2px; }
+
+/* country cards: flat, ruled, with the rubber-stamp code kept */
+.cards { gap: 18px; }
+.card { border-radius: 2px; border-top-width: 3px; transition: border-color .12s; }
+.card:hover { transform: none; box-shadow: none; }
+.card h3 { font-size: 1.6rem; margin-top: 18px; }
+.card .reg { font-size: .74rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.card p { color: #4A4740; }
+.card .go { font-size: .95rem; color: var(--link); }
+.card .code { font-weight: 600; font-size: 1.15rem; }
+
+/* lists, steps, facts */
+.facts { border-top: 2px solid var(--fg); }
+ol.steps li::before { content: counter(s) "."; font-family: var(--font-body); font-weight: 600; font-size: 1.25rem; line-height: 1.3; color: var(--hv); padding-top: 0; font-variant-numeric: oldstyle-nums; }
+ol.steps li { grid-template-columns: 2.6rem minmax(0, 1fr); }
+ol.steps strong { font-size: 1.1rem; }
+.panel, .situation, .watch, .region, .featured, .callout, .jfilters, .jcard, .cmp-cell { border-radius: 2px; }
+.region { border-top-width: 2px; }
+.callout { border-top-width: 3px; }
+
+/* tables: ink header rule, tabular figures, no tinted bar */
+.paytable { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.paytable thead th { background: transparent; color: var(--fg); font-weight: 700; font-size: .74rem; letter-spacing: .07em; border-bottom: 2px solid var(--fg); }
+.paytable caption { font-family: var(--font-body); font-weight: 600; }
+.texttable th, .texttable td { font-size: .93rem; }
+
+/* buttons */
+button, .btn { font-weight: 600; border-radius: 2px; letter-spacing: 0; }
+
+/* footer */
+footer.site-footer { background: #F2EEE5; border-top: 3px double var(--fg); }
+
+details.morefacts > summary, details.sources summary { font-weight: 650; }
+.hero-home .hero-grid { align-items: center; }
+body[data-country] .stn i { box-shadow: none; }
+body[data-country="UK"] .stn[data-c="UK"] i, body[data-country="NZ"] .stn[data-c="NZ"] i, body[data-country="AU"] .stn[data-c="AU"] i,
+body[data-country="IE"] .stn[data-c="IE"] i, body[data-country="CA"] .stn[data-c="CA"] i, body[data-country="US"] .stn[data-c="US"] i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--sc); transform: none; }
+.jcard p { font-size: .97rem; }

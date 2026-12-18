@@ -288,7 +288,7 @@
     var m = (window.location.hash || '').match(/q=([^&]+)/);
     if (m) sq.value = decodeURIComponent(m[1]);
     fetch('../assets/search-index.json').then(function (r) { return r.json(); }).then(function (d) { data = d; run(); })
-      .catch(function () { st.textContent = 'Search could not load. Please try again.'; });
+      .catch(function () { st.textContent = 'Search couldn’t load. Please try again.'; });
     sq.addEventListener('input', run);
     sq.focus();
   }
@@ -301,7 +301,7 @@
       if (FORMS_ON) return;
       e.preventDefault();
       var note = $('.formnote', form);
-      if (note) note.textContent = 'Thanks for wanting to help. This form is not switched on yet, so nothing was sent. It opens soon.';
+      if (note) note.textContent = 'Thanks for wanting to help. This form isn’t switched on yet, so nothing was sent. It opens soon.';
     });
   });
 

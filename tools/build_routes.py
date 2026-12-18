@@ -59,20 +59,20 @@ OVERRIDE = {
     'new-zealand-to-australia': {
         'reg': 'Register through Trans-Tasman mutual recognition: apply to Ahpra with your current Paramedic Council registration, with no qualification assessment. Ahpra aims to decide New Zealand applications within 30 days.',
         'rtw': 'New Zealand citizens can live and work in Australia without applying for a visa: the Special Category Visa (subclass 444) is granted on arrival.',
-        'visa': 'No visa application for New Zealand citizens; the Special Category Visa (subclass 444) is granted on arrival. Other nationals need a work visa such as the Skills in Demand (subclass 482) visa, AUD 4,015 for the main applicant.',
+        'visa': 'No visa application for New Zealand citizens. The Special Category Visa (subclass 444) is granted on arrival. Other nationals need a work visa such as the Skills in Demand (subclass 482) visa, AUD 4,015 for the main applicant.',
     },
     'australia-to-new-zealand': {
         'reg': 'Register through Trans-Tasman mutual recognition: apply to the Paramedic Council with your current Ahpra registration, for NZ$450.',
-        'rtw': 'Australian citizens and permanent residents can live and work in New Zealand without applying for a visa in advance; a resident visa is granted on arrival.',
-        'visa': 'No visa application for Australian citizens; a resident visa is granted on arrival. Other nationals usually need an Accredited Employer Work Visa, from about NZ$1,540.',
+        'rtw': 'Australian citizens and permanent residents can live and work in New Zealand without applying for a visa in advance. A resident visa is granted on arrival.',
+        'visa': 'No visa application for Australian citizens. A resident visa is granted on arrival. Other nationals usually need an Accredited Employer Work Visa, from about NZ$1,540.',
     },
     'ireland-to-uk': {
         'rtw': 'Irish citizens can live and work in the UK without a visa under the Common Travel Area.',
         'visa': 'No visa for Irish citizens. Other nationals registered in Ireland need a Health and Care Worker visa: £324 for up to three years or £628 for longer.',
     },
     'us-to-canada': {
-        'rtw': 'Express Entry (paramedics are NOC 32102), provincial nominee programmes or an employer-specific work permit. US citizens cannot use International Experience Canada working holidays.',
-        'visa': 'Express Entry: CAD 990, plus the CAD 600 right of permanent residence fee and CAD 85 for biometrics. US citizens are not eligible for an IEC working holiday.',
+        'rtw': 'Express Entry (paramedics are NOC 32102), provincial nominee programmes or an employer-specific work permit. US citizens can’t use International Experience Canada working holidays.',
+        'visa': 'Express Entry: CAD 990, plus the CAD 600 right of permanent residence fee and CAD 85 for biometrics. US citizens aren’t eligible for an IEC working holiday.',
     },
     'australia-and-new-zealand-to-uk': {
         'rtw': 'Aged 18 to 35: the Youth Mobility Scheme gives up to three years with no sponsor. Otherwise a Health and Care Worker visa, which needs a job offer and sponsorship.',
@@ -115,7 +115,7 @@ def page(slug, origins, dest, olabel):
         f'Apply for registration. {strip(reg)}' if reg else 'Apply for registration with the regulator.',
         f'Sort out the right to work. {strip(rtw)}' if rtw else 'Sort out your right to work.',
         f'Find a post and apply. See current <a href="{P}jobs/index.html#country={dest}">jobs in {dn}</a>.',
-        'Do not resign, book flights or sign a lease until your registration and visa are confirmed in writing.',
+        'Don’t resign, book flights or sign a lease until your registration and visa are confirmed in writing.',
     ]
     body.append('<section class="sec" id="steps"><div class="wrap"><div class="sec-head"><h2>The order to do things in</h2></div><ol class="steps">'
                 + ''.join(f'<li><span>{s}</span></li>' for s in steps) + '</ol></div></section>')
@@ -170,7 +170,7 @@ s = s.replace(SITE + 'about/', SITE + 'routes/')
 items = ''.join(f'<li><a href="{r[0]}/index.html">{h1}</a><br><span class="muted">{html.escape(d[:150])}…</span></li>' for r, (h1, d) in made)
 i, j = s.find('<main'), s.find('</main>')
 s = s[:i] + ('<main id="main">\n<section class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Routes</span></nav>'
-             '<div class="sec-head"><h1>Routes between countries</h1><p>Pick the move you are planning. Each guide covers registration, the right to work, official fees and waiting times, and links to current jobs.</p></div></div></section>'
+             '<div class="sec-head"><h1>Routes between countries</h1><p>Pick the move you’re planning. Each guide covers registration, the right to work, official fees and waiting times, and links to current jobs.</p></div></div></section>'
              f'<section class="sec" style="padding-top:28px"><div class="wrap prose"><ul class="routelist">{items}</ul><p>Moving somewhere else? Use the <a href="../index.html">route picker</a> on the home page or the <a href="../compare/index.html">comparison</a>.</p></div></section>\n') + s[j:]
 os.makedirs('routes', exist_ok=True)
 open('routes/index.html', 'w').write(s)
